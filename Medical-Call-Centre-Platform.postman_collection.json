@@ -1,0 +1,190 @@
+{
+	"info": {
+		"name": "Medical Call Centre Platform",
+		"description": "API collection for Medical Call Centre Platform POC",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": ["{{base_url}}"],
+					"path": ["health"]
+				},
+				"description": "Check API health status"
+			}
+		},
+		{
+			"name": "Root",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/",
+					"host": ["{{base_url}}"],
+					"path": [""]
+				},
+				"description": "Get API information"
+			}
+		},
+		{
+			"name": "Calls",
+			"item": [
+				{
+					"name": "Create Call",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"caller_phone\": \"+27123456789\",\n  \"department\": \"General Enquiries\",\n  \"priority\": \"normal\",\n  \"notes\": \"Patient inquiry about appointment\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/calls",
+							"host": ["{{base_url}}"],
+							"path": ["api", "calls"]
+						},
+						"description": "Log a new call"
+					}
+				},
+				{
+					"name": "Get All Calls",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/calls",
+							"host": ["{{base_url}}"],
+							"path": ["api", "calls"]
+						},
+						"description": "Retrieve all calls"
+					}
+				},
+				{
+					"name": "Get Call by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/calls/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "calls", "1"]
+						},
+						"description": "Get specific call details"
+					}
+				},
+				{
+					"name": "Get Calls by Department",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/calls/department/General Enquiries",
+							"host": ["{{base_url}}"],
+							"path": ["api", "calls", "department", "General Enquiries"]
+						},
+						"description": "Filter calls by department"
+					}
+				}
+			]
+		},
+		{
+			"name": "Departments",
+			"item": [
+				{
+					"name": "List Departments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/departments",
+							"host": ["{{base_url}}"],
+							"path": ["api", "departments"]
+						},
+						"description": "Get all available departments"
+					}
+				}
+			]
+		},
+		{
+			"name": "Recordings",
+			"item": [
+				{
+					"name": "Upload Recording",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "call_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/recordings/upload",
+							"host": ["{{base_url}}"],
+							"path": ["api", "recordings", "upload"]
+						},
+						"description": "Upload call recording to MinIO"
+					}
+				},
+				{
+					"name": "Get Recording URL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/recordings/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "recordings", "1"]
+						},
+						"description": "Get presigned URL for recording"
+					}
+				}
+			]
+		},
+		{
+			"name": "Audit",
+			"item": [
+				{
+					"name": "Get Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/audit",
+							"host": ["{{base_url}}"],
+							"path": ["api", "audit"]
+						},
+						"description": "Retrieve audit trail logs"
+					}
+				}
+			]
+		}
+	]
+}
